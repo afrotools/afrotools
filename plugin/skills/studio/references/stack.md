@@ -90,7 +90,7 @@ never forgotten: a `vercel.json` at the project root with `{ "regions": ["fra1"]
    who asks for it may use a local Postgres instead; production stays on Neon.
 2. **The project.** The folder already holds `.afrotools/`, `docs/` and `.env`, and create-next-app
    refuses a folder with files it does not know. So scaffold next to it, then move everything in:
-   `npx create-next-app@latest ../<name>-scaffold --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm` (each choice is a flag, so the command asks nothing;
+   `npx create-next-app@latest ../<name>-scaffold --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm` (each choice is a flag, so it asks little: if it still asks something, the user answers in their terminal;
    [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app)), move its contents,
    dotfiles included, into the project root (merge its `.gitignore` with an existing one), delete the
    scaffold folder. The app's `package.json` is at the project root, next to `.afrotools/`, and the code
@@ -305,8 +305,8 @@ re-read now. Two ways to get the code to Vercel:
 - **`level: explain`: the Vercel CLI, from the computer.** No other account. The user logs in once, in
   their own terminal application: `npx vercel login`, finished in the browser
   ([vercel login](https://vercel.com/docs/cli/login)); you check with `npx vercel whoami` (it prints a
-  username, nothing secret). Then you create the project without deploying: `npx vercel link`
-  (the user answers its questions in their terminal: the account, a new project and its name;
+  username, nothing secret). Then you create the project without deploying: the user runs `npx vercel link`
+  in their terminal and answers its questions (the account, a new project and its name; you wait for them;
   [vercel link](https://vercel.com/docs/cli/link)). Before any `npx vercel`, preview included, write a
   `.vercelignore` at the project root with two lines, `.env` and `.env.*`: the CLI uploads the folder's
   files, and its [default ignore list](https://vercel.com/docs/builds/build-features#ignored-files-and-folders)
@@ -353,7 +353,7 @@ Then, in order:
    `node -e "process.stdout.write(require('crypto').randomBytes(32).toString('base64'))" | npx vercel env add BETTER_AUTH_SECRET production`.
    The values that are not secret, with `--value`: `BETTER_AUTH_URL` and `APP_URL` (both the app's
    address, `https://…`; `APP_URL` replaces the computer's tunnel address of "On the computer" step 7)
-   and `OWNER_EMAIL`, each `npx vercel env add <NAME> production --value "<value>" --no-sensitive`.
+   and `OWNER_EMAIL`, each `npx vercel env add <NAME> production --value "<value>" --no-sensitive` (if it asks whether to overwrite an existing variable, ask the user).
    The providers' production keys the user enters themselves, in **Settings → Environment Variables**,
    environment **Production** only ([environment variables](https://vercel.com/docs/environment-variables));
    sandbox keys go to **Preview** and **Development**, never to Production. Changes apply to the next

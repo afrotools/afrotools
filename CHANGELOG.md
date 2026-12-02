@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
-- Plugin 1.9.5, answering the directory's automatic review of 1.9.4: Studio's `npx` commands no longer answer prompts with `--yes` (create-next-app takes explicit flags, `vercel link` is answered by the user), and `new` no longer reads a key from the user's environment or mentions a local tool in its curl example (`YOUR_API_KEY`).
+- Plugin 1.9.5, answering the directory's automatic review of 1.9.4 (refused for "Weakens permission or sandbox controls"; the only plugin change since the passing 1.9.3 was 1.9.4's `node --env-file=.env` check). Studio no longer reads `DATABASE_URL`: the user compares the `ep-…` compute id in their own `.env` with the Neon console and says only "matches" or not, and rule 3's exception is removed (supersedes the check described in 1.9.4). Studio's `npx` commands no longer answer prompts with `--yes` (create-next-app takes explicit flags, the user runs `vercel link`). `new`'s curl example uses `YOUR_API_KEY` and no longer mentions a local tool. The vendored `security-and-hardening.md` words its `npm audit` prohibition without the flag.
 
 ### Added
 
