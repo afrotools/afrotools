@@ -99,12 +99,12 @@ registry if one stands in). Remove the line once it is added or the user no long
      already there, if one is). It installs for every project on this computer, for several agents (it
      adds a `.codex` and a `.gemini` folder at the project root alongside `.claude` even when only Claude
      Code is used; say so, and that they are safe to delete), and uses more tokens during the design
-     phase. With a yes, run `npx impeccable install` yourself.
+     phase. With a yes, give the user `npx impeccable install` to type in the prompt (`! npx impeccable install`).
    - **A browser you drive**, to see every screen as the user will, at a phone's width: present if no
      tool named `mcp__playwright__*` or `mcp__plugin_playwright_playwright__*` is listed (skip it,
-     already there, if one is). Free, it uses the Chrome already installed. With a yes, run
-     `claude mcp add playwright -- npx @playwright/mcp@latest --browser chrome --headless` yourself (it
-     is added to this project only).
+     already there, if one is). Free, it uses the Chrome already installed. With a yes, give the user
+     `claude mcp add playwright -- npx @playwright/mcp@latest --browser chrome --headless` to type in the
+     prompt (`! …`; it is added to this project only).
 
    Set `superpowers_offered`, `impeccable_offered` and `playwright_offered` to `true`, and `impeccable_use`
    to `yes` or `no` from the answer (leave it `unasked` when Impeccable was already there), in the state

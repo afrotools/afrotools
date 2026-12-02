@@ -95,7 +95,7 @@ never forgotten: a `vercel.json` at the project root with `{ "regions": ["fra1"]
    [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app)), move its contents,
    dotfiles included, into the project root (merge its `.gitignore` with an existing one), delete the
    scaffold folder. The app's `package.json` is at the project root, next to `.afrotools/`, and the code
-   lives under `src/`. Tailwind CSS is set up by those defaults.
+   lives under `src/`. Tailwind CSS is set up by `--tailwind`.
    - **shadcn/ui first, then the direction on top of it.** `npx shadcn@latest init -d` (its `--defaults`
      flag; [shadcn CLI](https://ui.shadcn.com/docs/cli)): it installs its dependencies, the `cn` helper and
      writes its own CSS variables (`--background`, `--primary`, `--destructive`, `--muted`, `--card`…) into
