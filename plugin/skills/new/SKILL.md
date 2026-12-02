@@ -408,10 +408,10 @@ Skip this step if you don't have one.
 
 If they provide a key:
 
-1. Test every GET endpoint with curl. Use `rtk proxy curl` to bypass RTK token filtering
-   and get raw JSON output (plain `curl` may be intercepted and filtered):
+1. Test every GET endpoint with curl, sending the key only to the provider's own API host
+   (replace `YOUR_API_KEY` with the key the user gave, never read it from their environment):
    ```bash
-   rtk proxy curl -s -H "Authorization: $PROVIDER_PUBLIC_KEY" https://api.example.com/endpoint
+   curl -s -H "Authorization: YOUR_API_KEY" https://api.example.com/endpoint
    ```
 
 2. For each response, compare actual field names and types against the `response_schema`
