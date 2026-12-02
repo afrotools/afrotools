@@ -76,11 +76,10 @@ never forgotten: a `vercel.json` at the project root with `{ "regions": ["fra1"]
    [connect from any app](https://neon.com/docs/connect/connect-from-any-app)) into `.env`
    themselves as `DATABASE_URL`: it holds a password, so never in the chat, and you never read `.env`
    (see step 5; `grep -q '^DATABASE_URL=' .env` tells you whether it is there without showing it).
-   Then check it is the `dev` branch before the first migration: print only the first label of its
-   host, an `ep-…` compute id with no password (the one exception to [rules.md](rules.md) rule 3):
-   `node --env-file=.env -e "try{console.log(new URL(process.env.DATABASE_URL).hostname.split('.')[0])}catch{console.log('DATABASE_URL is not a URL')}"`
-   (the `catch` keeps Node's error, which would show the whole string, out of the output). Ask the user
-   to find that id under the `dev` branch in the Neon console (**Branches → dev → Computes**). If it
+   Then check it is the `dev` branch before the first migration, without reading `.env`: ask the user
+   to compare, in their own `.env`, the first label of the string's host (the `ep-…` after the `@`, no
+   password in it) with the compute id under the `dev` branch in the Neon console (**Branches → dev →
+   Computes**), and to tell you only "matches" or "does not match", never the string. If that id
    ends in `-pooler`, pooling is on: they copy the direct string again. If it sits under the default
    branch, the computer would write to production's data: they copy the `dev` string again. Why: a Studio
    app's tests once wrote to production's database through a string copied from the default branch

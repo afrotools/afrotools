@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Plugin 1.9.5, answering the directory's automatic review of 1.9.4 (refused for "Weakens permission or sandbox controls"; the only plugin change since the passing 1.9.3 was 1.9.4's `node --env-file=.env` check). Studio no longer reads `DATABASE_URL`: the user compares the `ep-…` compute id in their own `.env` with the Neon console and says only "matches" or not, and rule 3's exception is removed (supersedes the check described in 1.9.4). `new`'s curl example uses `YOUR_API_KEY` and no longer mentions a local tool. The vendored `security-and-hardening.md` words its `npm audit` prohibition without the flag.
+
 ### Added
 
 - **Infobip** `send_sms` is `verified` and `send_whatsapp_template` is re-verified (community report #217, production, 2026-11-27; `send_whatsapp_template` was verified from #169). `send_sms`: a key without the SMS scope answers 403 `E403`, and the 401 and 403 came back in the `errorCode` shape, not the `requestError` one documented for 401; the 200 body was not captured. `send_whatsapp_template`: a dynamic URL button's domain is fixed when the template is approved, so a template approved on a tunnel domain is approved again with the production domain (#221).

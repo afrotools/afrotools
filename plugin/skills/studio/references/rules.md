@@ -29,8 +29,6 @@ cost, and the user decides.
    is public the day the code or the site is.
    Never read a value out of `.env` to print it, quote it back, or ask the user to confirm it matches —
    not even to recover when `.env` looks wrong (changed unexpectedly, a variable you don't recognize).
-   One exception: the `ep-…` compute id of `DATABASE_URL`'s host (no password), printed by the command
-   of [stack.md](stack.md) "On the computer" step 1 to check the database branch.
    In that case, ask the user to open the file themselves and read back variable **names** only, or to
    get a new value from the provider and paste it into `.env` directly, never into the chat.
 4. **Every message costs money, so a stranger cannot make the app send many.** Anything that sends an
