@@ -3,7 +3,7 @@
 Goal: the app works on the user's computer with sandbox keys, every screen of the plan included.
 
 If `playwright_offered` is not `true` (Studio started before the browser was offered at the start), do
-SKILL.md's first-run step 2 for it now, flags included.
+SKILL.md's first-run step 2 for it now.
 
 1. **Set the project up first**, as [stack.md](stack.md) "On the computer" says for the stack recorded in
    `.afrotools/studio.md`: the accounts the user creates themselves (the host's, when the database lives

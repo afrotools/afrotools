@@ -6,7 +6,7 @@ templated, dated. This phase is where that is prevented; fixing it after the bui
 
 1. **Impeccable and the browser** were offered at the start. If `impeccable_offered` or
    `playwright_offered` is not `true` (Studio started before that), do SKILL.md's first-run step 2 for
-   the missing one now, flags included.
+   the missing one now.
 2. **One question**, in plain words: a look they like (an app they use every day, their shop's colours,
    a logo). If they have none, choose from the business and its people.
 3. **The bar**, whoever designs:
