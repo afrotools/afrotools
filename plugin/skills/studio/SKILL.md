@@ -91,9 +91,8 @@ registry if one stands in). Remove the line once it is added or the user no long
    by its real name below, even with `level: explain` — the Level rule's "no tool name" is about jargon
    inside the app's own workings, not about the name of something the user is saying yes or no to.
    - **superpowers**, a method to plan and build step by step: present if no skill named `superpowers:*`
-     is listed (skip it, already there, if one is). Its install command,
-     `/plugin install superpowers@claude-plugins-official`, is one only the user can type in their agent:
-     give it to them as is.
+     is listed (skip it, already there, if one is). With a yes, run
+     `claude plugin install superpowers@claude-plugins-official` yourself.
    - **Impeccable**, a design specialist that designs the screens and critiques them (without it the
      design will be clean but generic): present if no skill named `impeccable` is listed (skip it,
      already there, if one is). It installs for every project on this computer, for several agents (it
@@ -102,14 +101,13 @@ registry if one stands in). Remove the line once it is added or the user no long
      phase. With a yes, run `npx impeccable install` yourself.
    - **A browser you drive**, to see every screen as the user will, at a phone's width: present if no
      tool named `mcp__playwright__*` or `mcp__plugin_playwright_playwright__*` is listed (skip it,
-     already there, if one is). Free, it uses the Chrome already installed. Its install command,
-     `/plugin install playwright@claude-plugins-official`, is one only the user can type in their agent:
-     give it to them as is.
+     already there, if one is). Free, it uses the Chrome already installed. With a yes, run
+     `claude plugin install playwright@claude-plugins-official` yourself (the plugin declares its own
+     browser server).
 
    Set `superpowers_offered`, `impeccable_offered` and `playwright_offered` to `true`, and `impeccable_use`
    to `yes` or `no` from the answer (leave it `unasked` when Impeccable was already there), in the state
-   file first. Then, if anything was installed or the user has a command to type, one restart only: type
-   it, then close and reopen the agent in this folder and type `/afrotools:studio` again; the state file
+   file first. Then, if anything was installed, one restart only: close and reopen the agent in this folder and type `/afrotools:studio` again; the state file
    keeps where they are. The design and build phases check that the tools are there and never ask again.
 
 ## Phases
