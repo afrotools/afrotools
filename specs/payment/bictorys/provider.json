@@ -30,5 +30,14 @@
     ]
   },
   "description": "Bictorys is a payment infrastructure provider serving West and Central Africa, supporting mobile money and card payments across multiple countries through a unified API.",
-  "example_prompt": "Accept mobile money and card payments across West and Central Africa using a single unified API — covering checkout flows, disbursements, invoicing, and recurring billing."
+  "example_prompt": "Accept mobile money and card payments across West and Central Africa using a single unified API — covering checkout flows, disbursements, invoicing, and recurring billing.",
+  "videos": [
+    {
+      "youtube_id": "MHxIVvW4bQY",
+      "title": "Wave, Orange Money, carte : une seule API pour tout (et l'IA écrit le code)",
+      "author": "Halfinan Code",
+      "author_url": "https://www.youtube.com/@halfinancode",
+      "lang": "fr"
+    }
+  ]
 }

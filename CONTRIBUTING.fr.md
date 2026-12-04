@@ -12,6 +12,7 @@ Merci d'aider à étendre la couverture AI-ready des API africaines.
 - **Correction** — corriger un champ, améliorer les gotchas ou corriger une erreur de compilation
 - **Documentation** — améliorer ATSS.md/ATSS.fr.md, le README ou ce fichier
 - **Rapport d'intégration** — vous avez intégré un fournisseur à partir de sa spec : dites-nous si ça correspondait à l'API (ci-dessous)
+- **Vidéo** — vous avez fait un tutoriel qui intègre un fournisseur avec afro.tools : ajoutez-le à la page du fournisseur (ci-dessous)
 
 ---
 
@@ -30,6 +31,27 @@ L'agent n'envoie jamais rien lui-même.
   votre issue (ATSS.fr.md § verified). Vous êtes crédité en tant que contributeur.
 - **Une spec est fausse** — le rapport devient une correction : le champ, le code de statut ou le gotcha est corrigé
   à partir de votre retour et de la documentation du fournisseur.
+
+---
+
+## Ajouter une vidéo
+
+Vous avez fait un tutoriel YouTube qui intègre un fournisseur avec afro.tools (sa spec, le plugin ou le MCP) ?
+Ajoutez-le au `specs/{category}/{provider_slug}/provider.json` du fournisseur et ouvrez une PR ; il apparaît alors sur la
+page du fournisseur sur afro.tools, avec votre nom et un lien vers votre chaîne.
+
+```json
+"videos": [
+  { "youtube_id": "G_9mxTRyALw", "title": "Djomy : CB, Mobile Money… une seule API pour tout (et l’IA écrit le code)", "author": "Halfinan Code", "author_url": "https://www.youtube.com/@halfinancode", "lang": "fr" }
+]
+```
+
+- `youtube_id` est les 11 caractères qui identifient la vidéo dans son lien, pas le lien entier :
+  `youtube.com/watch?v=`**`G_9mxTRyALw`**, `youtu.be/`**`G_9mxTRyALw`**`?si=…` (bouton Partager de YouTube), `youtube.com/shorts/`**`G_9mxTRyALw`**.
+  Si vous collez le lien, `npm run validate` vous donne l'identifiant
+- `title` est le titre sur YouTube ; `lang` la langue parlée (`fr`, `en`)
+- La vidéo est publique et montre une vraie intégration de ce fournisseur. Une vidéo qui en intègre plusieurs va dans le `provider.json` de chacun
+- Un mainteneur la regarde avant de merger. `npm run validate` vérifie la forme (ATSS § provider.json)
 
 ---
 

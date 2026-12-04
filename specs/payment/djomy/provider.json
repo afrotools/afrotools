@@ -21,5 +21,14 @@
     ]
   },
   "description": "Djomy is a Guinean payment solution offering payment links, QR code payments, and mobile money integrations via a unified API.",
-  "example_prompt": "Add Djomy mobile money payments to my app."
+  "example_prompt": "Add Djomy mobile money payments to my app.",
+  "videos": [
+    {
+      "youtube_id": "G_9mxTRyALw",
+      "title": "Djomy : CB, Mobile Money… une seule API pour tout (et l’IA écrit le code)",
+      "author": "Halfinan Code",
+      "author_url": "https://www.youtube.com/@halfinancode",
+      "lang": "fr"
+    }
+  ]
 }
