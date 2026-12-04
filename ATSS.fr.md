@@ -92,6 +92,21 @@ si le fournisseur lui convient — par exemple une vendeuse sans entreprise enre
 
 Pour un utilisateur d'un pays donné, un agent lit `country_exceptions[country]`, sinon `holder`, sinon les questions ouvertes. Les exigences qui diffèrent selon l'étape (inscription ou passage en production, nom d'expéditeur) vont dans les spans et les questions ouvertes.
 
+**Vidéos** — facultatif : des tutoriels qui intègrent le fournisseur avec afro.tools, listés sur sa page afro.tools. Ce n'est pas un fait sur l'API : le MCP ne les sert jamais.
+
+```jsonc
+"videos": [
+  { "youtube_id": "G_9mxTRyALw", "title": "Djomy : CB, Mobile Money… une seule API pour tout (et l’IA écrit le code)", "author": "Halfinan Code", "author_url": "https://www.youtube.com/@halfinancode", "lang": "fr" }
+]
+```
+
+| Champ | Règle |
+|---|---|
+| `youtube_id` | L'identifiant de 11 caractères d'une vidéo YouTube publique (`watch?v=…`), pas son URL |
+| `title` | Le titre de la vidéo tel qu'il est sur YouTube |
+| `author`, `author_url` | Le nom de la chaîne et son adresse en `https://` |
+| `lang` | Code ISO 639-1 de la langue parlée dans la vidéo (`fr`, `en`) |
+
 ---
 
 ## schema.json — champs obligatoires

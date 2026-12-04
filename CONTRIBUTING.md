@@ -15,6 +15,7 @@ Thank you for helping expand AI-ready coverage for African APIs.
 - **Fix** — correcting a field, improving gotchas, or fixing a compilation error
 - **Docs** — improving ATSS.md, README, or this file
 - **Integration report** — you integrated a provider from its spec: tell us whether it matched the API (below)
+- **Video** — you made a tutorial that integrates a provider with afro.tools: list it on the provider's page (below)
 
 ---
 
@@ -33,6 +34,27 @@ The agent never submits anything itself.
   your issue (ATSS.md § verified). You are credited as a contributor.
 - **A spec is wrong** — the report becomes a fix: the field, status code or gotcha is corrected
   from your response and the provider's docs.
+
+---
+
+## Add a video
+
+Made a YouTube tutorial that integrates a provider with afro.tools (its spec, the plugin or the MCP)?
+Add it to the provider's `specs/{category}/{provider_slug}/provider.json` and open a PR; it then appears on the
+provider's page on afro.tools, with your name and a link to your channel.
+
+```json
+"videos": [
+  { "youtube_id": "G_9mxTRyALw", "title": "Djomy : CB, Mobile Money… une seule API pour tout (et l’IA écrit le code)", "author": "Halfinan Code", "author_url": "https://www.youtube.com/@halfinancode", "lang": "fr" }
+]
+```
+
+- `youtube_id` is the 11 characters that identify the video in its link, not the whole link:
+  `youtube.com/watch?v=`**`G_9mxTRyALw`**, `youtu.be/`**`G_9mxTRyALw`**`?si=…` (YouTube's Share button), `youtube.com/shorts/`**`G_9mxTRyALw`**.
+  Paste the link instead and `npm run validate` tells you the id
+- `title` is the title on YouTube; `lang` the language spoken (`fr`, `en`)
+- The video is public and shows a real integration of that provider. One that integrates several providers goes in each of their `provider.json`
+- A maintainer watches it before merging. `npm run validate` checks the shape (ATSS § provider.json)
 
 ---
 

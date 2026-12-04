@@ -734,3 +734,27 @@ test("account: who can open one, from a quoted source, or an open question", () 
   assert.match(run({ country_exceptions: ex("GN"), sources: [gn], ...at }, two).stderr, /answers 1 of 2 countries and there is no holder/);
   assert.equal(run({ country_exceptions: ex("GN"), sources: [gn], open_questions: ["Senegal: the pages do not say."], ...at }, two).code, 0);
 });
+
+const VIDEO = { youtube_id: "MHxIVvW4bQY", title: "Fixture video", author: "Fixture", author_url: "https://www.youtube.com/@fixture", lang: "fr" };
+
+test("provider.json videos: a well-formed entry passes", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "atss-"));
+  writeFixtureSpec(dir, { status: "ready", extraProvider: { videos: [VIDEO] } });
+  assert.equal(runValidate(dir).code, 0);
+});
+
+test("provider.json videos: a full URL instead of the id fails", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "atss-"));
+  writeFixtureSpec(dir, { status: "ready", extraProvider: { videos: [{ ...VIDEO, youtube_id: "https://youtu.be/MHxIVvW4bQY" }] } });
+  const { code, stderr } = runValidate(dir);
+  assert.notEqual(code, 0);
+  assert.match(stderr, /is a link: use "MHxIVvW4bQY"/);
+});
+
+test("provider.json videos: the same video twice fails", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "atss-"));
+  writeFixtureSpec(dir, { status: "ready", extraProvider: { videos: [VIDEO, VIDEO] } });
+  const { code, stderr } = runValidate(dir);
+  assert.notEqual(code, 0);
+  assert.match(stderr, /more than once/);
+});

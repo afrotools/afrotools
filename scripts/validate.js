@@ -277,6 +277,18 @@ function validateSchema(specPath) {
     const errors = (validateEnvironments.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}`);
     return fail(specPath, `provider.json environments invalid (atss.schema.json $defs/environments): ${errors.join("; ")}`);
   }
+  if ("videos" in providerManifest && !validateVideos(providerManifest.videos)) {
+    // A pasted link is the usual mistake: name the id it holds
+    for (const v of Array.isArray(providerManifest.videos) ? providerManifest.videos : []) {
+      const id = String(v?.youtube_id ?? "").match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/)?.[1];
+      if (id) return fail(specPath, `provider.json videos youtube_id "${v.youtube_id}" is a link: use "${id}"`);
+    }
+    const errors = (validateVideos.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}`);
+    return fail(specPath, `provider.json videos invalid (atss.schema.json $defs/videos): ${errors.join("; ")}`);
+  }
+  const videoIds = (providerManifest.videos ?? []).map((/** @type {any} */ v) => v.youtube_id);
+  const dupVideos = videoIds.filter((/** @type {string} */ id, /** @type {number} */ i) => videoIds.indexOf(id) !== i);
+  if (dupVideos.length) return fail(specPath, `provider.json videos lists ${[...new Set(dupVideos)].join(", ")} more than once`);
   if ("removed_capabilities" in providerManifest) {
     const removed = providerManifest.removed_capabilities;
     if (!validateRemovedCapabilities(removed)) {
@@ -449,6 +461,7 @@ const validateAtss11Blocks = ajv.compile(atssSchema);
 const validateEnvironments = ajv.getSchema(`${atssSchema.$id}#/$defs/environments`);
 const validateRemovedCapabilities = ajv.getSchema(`${atssSchema.$id}#/$defs/removed_capabilities`);
 const validateAccount = ajv.getSchema(`${atssSchema.$id}#/$defs/account`);
+const validateVideos = ajv.getSchema(`${atssSchema.$id}#/$defs/videos`);
 
 /**
  * The JSON Schemas a spec carries must compile: a $ref to a missing $def, or a keyword with a

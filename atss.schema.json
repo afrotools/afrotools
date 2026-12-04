@@ -234,6 +234,23 @@
         "production": { "$ref": "#/$defs/environment" }
       }
     },
+    "videos": {
+      "description": "provider.json: tutorials that integrate the provider with afro.tools, shown on its afro.tools page. Never served to agents.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["youtube_id", "title", "author", "author_url", "lang"],
+        "properties": {
+          "youtube_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{11}$" },
+          "title": { "type": "string", "pattern": "\\S" },
+          "author": { "type": "string", "pattern": "\\S" },
+          "author_url": { "type": "string", "pattern": "^https://" },
+          "lang": { "type": "string", "pattern": "^[a-z]{2}$" }
+        }
+      }
+    },
     "environment": {
       "type": "object",
       "additionalProperties": false,

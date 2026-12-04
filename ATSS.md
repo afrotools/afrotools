@@ -92,6 +92,21 @@ whether the provider fits them — e.g. a seller without a registered business.
 
 For a user in a given country, an agent reads `country_exceptions[country]`, else `holder`, else the open questions. Requirements that differ by step (sign-up vs. going live, a sender ID) go in the spans and open questions.
 
+**Videos** — optional: tutorials that integrate the provider with afro.tools, listed on its afro.tools page. Not a fact about the API: the MCP never serves them.
+
+```jsonc
+"videos": [
+  { "youtube_id": "G_9mxTRyALw", "title": "Djomy : CB, Mobile Money… une seule API pour tout (et l’IA écrit le code)", "author": "Halfinan Code", "author_url": "https://www.youtube.com/@halfinancode", "lang": "fr" }
+]
+```
+
+| Field | Rule |
+|---|---|
+| `youtube_id` | The 11-character id of a public YouTube video (`watch?v=…`), not its URL |
+| `title` | The video's title as on YouTube |
+| `author`, `author_url` | The channel's name and its `https://` address |
+| `lang` | ISO 639-1 code of the language spoken in the video (`fr`, `en`) |
+
 ---
 
 ## schema.json — required fields
