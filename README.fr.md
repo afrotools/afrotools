@@ -194,7 +194,7 @@ Sur une version de Claude Code antérieure à 2.1.275, en deux étapes :
 - `/afrotools:review [audit]` — une revue de code ou un audit de sécurité par un relecteur séparé
 - `/afrotools:diagnose` — quelque chose s'est mal passé avec Studio ou un skill : un rapport de bug nettoyé que vous soumettez vous-même
 
-Studio propose trois compagnons optionnels une seule fois, jamais obligatoires : [superpowers](https://github.com/obra/superpowers) (méthode de planification), [Impeccable](https://github.com/pbakaus/impeccable) (conçoit les écrans et les critique avant tout code) et [Playwright MCP](https://github.com/microsoft/playwright-mcp) (vérifie les écrans dans un navigateur).
+Studio mentionne une seule fois deux outils optionnels, jamais obligatoires, que vous installez vous-même : [Impeccable](https://github.com/pbakaus/impeccable) (conçoit les écrans et les critique avant tout code) et [Playwright MCP](https://github.com/microsoft/playwright-mcp) (vérifie les écrans dans un navigateur).
 
 ---
 

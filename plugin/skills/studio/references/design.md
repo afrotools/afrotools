@@ -4,9 +4,11 @@ Goal: the user has chosen how the app will look on their phone, and that choice 
 before any screen is built. An agent designing alone tends to make screens that look generated: safe,
 templated, dated. This phase is where that is prevented; fixing it after the build costs far more.
 
-1. **Impeccable and the browser** were offered at the start. If `impeccable_offered` or
-   `playwright_offered` is not `true` (Studio started before that), do SKILL.md's first-run step 2 for
-   the missing one now.
+1. **The two optional tools** were offered at the end of the plan. If `impeccable_offered` or
+   `playwright_offered` is not `true`, read [tools.md](tools.md) and make its offer for the missing one now.
+   Below, "with Impeccable" means that its skill is listed and `impeccable_use` is `yes`; in every other
+   case, follow the other path. If the user told you in this conversation that they installed a tool and it
+   is not listed, say so in one sentence (a restart may be missing) and go on without it if they prefer.
 2. **One question**, in plain words: a look they like (an app they use every day, their shop's colours,
    a logo). If they have none, choose from the business and its people.
 3. **The bar**, whoever designs:
@@ -33,29 +35,28 @@ templated, dated. This phase is where that is prevented; fixing it after the bui
    local currency, dates).
    - If the `impeccable` skill is available and `impeccable_use` is `unasked`, ask once whether to use it
      for this phase, recommending it and saying it uses some tokens, and record the answer in
-     `impeccable_use`. With `impeccable_use: yes`, have it design both (`/impeccable <request>`, or
+     `impeccable_use`. With Impeccable, have it design both (`/impeccable <request>`, or
      `/impeccable:impeccable <request>` when it is installed as a plugin). Ask it for two static pages,
      `docs/preview-a.html` and `docs/preview-b.html`, and no app code yet. Give it what it needs instead of
      letting it ask the user again: `docs/plan.md`, who uses the app and where, the bar above, and that
      this is an app screen people use to get work done. Answer its questions from the plan and the state
      file yourself; ask the user only what those do not say.
-   - Otherwise, design both yourself against the bar.
+   - Otherwise, design both yourself against the bar, then put each through "The critique grid" below and
+     fix every point that fails before the user sees it.
 
    Show both: screenshots at a phone's width (390 × 844) when you have the browser, otherwise say how to
    open the files (double-click, or on their phone). The user picks one, or asks to mix them. Keep the
    chosen one as `docs/preview.html` and delete the other.
 5. **Critique before any code.**
-   - With `impeccable_use: yes`: run its critique on `docs/preview.html`
+   - With Impeccable: run its critique on `docs/preview.html`
      (`/impeccable critique docs/preview.html`, or `/impeccable:impeccable critique docs/preview.html`).
    - Otherwise: offer a critique by a separate reviewer, saying it uses some tokens, and with a yes run it
      with your agent's subagent tool. Give it
-     the file, its screenshot if you have one, and the bar above, not your own reasoning; ask what looks
-     dated, generic or confusing, most important first. Without a yes or without a subagent tool,
-     critique it yourself against the bar and tell the user it is a self-review, weaker than a separate one.
+     the file, its screenshot if you have one, the bar above and the critique grid below, not your own
+     reasoning; ask what fails, and what looks dated, generic or confusing, most important first. Without a yes or without a subagent tool,
+     go through the grid again yourself, on the chosen page, and tell the user it is a self-review, weaker than a separate one.
 
-   Fix what the critique finds, then show the result and say in one or two sentences what changed. When
-   Impeccable is installed, `npx impeccable detect docs/preview.html` costs no tokens: run it too, it
-   exits with code 2 when it finds problems.
+   Fix what the critique finds, then show the result and say in one or two sentences what changed.
 6. **Write the direction** from the chosen preview in `docs/design.md`, short: colours as named values,
    the text sizes, the spacing scale, the main components and the designed states (at least how empty,
    loading, error, pending and success look, one line each: the build phase gives every screen its
@@ -65,3 +66,27 @@ templated, dated. This phase is where that is prevented; fixing it after the bui
    `destructive`…), not after what they look like.
 7. **Agree**, then record the direction's path and `docs/preview.html` in `.afrotools/studio.md`, set
    `phase: build`, and say in one sentence what the next phase does.
+
+## The critique grid
+
+For a screen designed without Impeccable, here and in the build phase, with or without a browser. Answer each point from the page
+itself (its code, and a screenshot when you have one), with what you see, not "yes". Fix what fails and
+check those points again; two rounds are enough.
+
+1. **First look.** Someone who has never seen the app can say in three seconds what the screen is for and
+   what to tap. One main button, and only one, has the accent colour filled in.
+2. **Hierarchy.** What the user came for (an amount, a name, a status) is what stands out most, by size or
+   weight. Labels are quieter than the values they name. It still reads in black and white.
+3. **Spacing.** Every gap comes from the scale. Things that belong together are closer to each other than
+   to the rest. Left edges line up from top to bottom.
+4. **Contrast.** Work out the ratio of each text and background pair, greys and button labels included: at
+   least 4.5:1. A status is said in words, never by colour alone.
+5. **Real content.** A long name, an amount in the millions and a list of twenty lines fit at 390 px and at
+   320 px wide, with nothing cut and no sideways scrolling.
+6. **States.** Empty says what to do first. An error says what happened and what to do. Pending and failed
+   payments cannot be mistaken for paid ones.
+7. **Signs of a generated screen.** Remove what is there out of habit: a row of statistics nobody asked
+   for, every block in a rounded card with a shadow, an icon on every line, badges everywhere, everything
+   centred, a gradient, a welcome sentence or a slogan that says nothing.
+8. **Words.** Buttons say what happens ("Send the payment link", not "Submit"). Dates, amounts and currency
+   are written as in the user's country.

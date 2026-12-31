@@ -206,25 +206,24 @@ never forgotten: a `vercel.json` at the project root with `{ "regions": ["fra1"]
    documentation) or whose capability sends the customer a link back to the app (a payment link, a link
    in a WhatsApp template, a link in an SMS message), put the dev server behind a tunnel with
    [ngrok](https://ngrok.com/docs/getting-started/), the same way for every such provider (payment,
-   WhatsApp…; the Hookdeck tunnel named in [vendor/whatsapp-webhooks.md](vendor/whatsapp-webhooks.md) is
-   not used, this one is) — before your own test of [build.md](build.md) step 6. Read the full
+   WhatsApp…) — before your own test of [build.md](build.md) step 6. Read the full
    `input_schema` before concluding a capability sends nothing back to the customer: the link can sit
    several levels down (Infobip's `send_whatsapp_template`, `capability_type: "synchronous"`, buries a
    `URL`-type template button under `content.templateData.buttons`). At
    `level: explain`, say it is a temporary public address for their computer, so the service can tell the
    app that a payment went through, or so the link it sends can be tried, while you test.
    - **Account and install.** If `ngrok` is not on the computer, offer it in one message, never the
-     same message as the companions offer: what it is for (the temporary public address above), that it
+     same message as the offer of [tools.md](tools.md): what it is for (the temporary public address above), that it
      has a free plan ([free plan limits](https://ngrok.com/docs/pricing-limits/free-plan-limits/), read
-     now), that it takes an account and one command to type once in their terminal, and what a no means
+     now), that it takes an account, an install and one command to type once in their terminal, and what a no means
      for this provider (the last bullet: the confirmation seen through the button only, or, with a
      provider that refuses `http` return addresses, nothing tried before production); they decide, and
      the answer goes into `.afrotools/studio.md` as `tunnel: yes | no`; with `no`, do not offer again.
-     With a yes, the user creates the free ngrok account themselves, and you install the agent yourself
-     when `brew` is on the computer (`brew install ngrok`); otherwise send them to the download page the
-     getting-started page links for Linux and Windows. Then they run, in their own terminal
+     With a yes, the user creates the free ngrok account and installs the agent
+     themselves, from the download page the getting-started page links (a developer with `brew` can use
+     `brew install ngrok`). Then they run, in their own terminal
      application, the one `ngrok config add-authtoken …` command their dashboard shows: it ties the
-     program to their account, the only command a non-developer types during the build
+     program to their account, a command only the user can type
      ([build.md](build.md) step 5), because it holds a secret, never in the chat; and you never read
      ngrok's configuration file. You see whether it is done when `ngrok http` starts, or refuses to for
      want of an authtoken.

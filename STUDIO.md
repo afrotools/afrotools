@@ -45,7 +45,6 @@ first on every start so nothing already answered is asked twice:
 ```
 level: explain | quiet
 phase: start | plan | design | build | ship | done
-superpowers_offered: true | false
 impeccable_offered: true | false
 impeccable_use: unasked | yes | no
 polish_offered: true | false
@@ -61,18 +60,20 @@ one `pending:` line per need the registry doesn't cover yet (checked again again
 user will see and do, never a bare technical term) or `quiet` (developer — apply the rules
 without narrating them, take a whole brief at once).
 
-## The three companions
+## The two optional tools
 
-Offered once, in one message, each named by its real name even at `level: explain` (the
-"no jargon" rule is about words inside the app, not about naming a tool the user says yes or no
-to). Studio works without all three — it says so.
+Offered once, in one message, at the end of the `plan` phase: the design phase is the first to use
+them, and it is a good moment to start a new conversation anyway. Studio works without them and says
+so. **The user installs them; Studio never runs an install command for a tool, a plugin or a program,
+even after a yes** (Anthropic's plugin directory requires it, and what is installed can change after the
+plugin is reviewed). The offer is in [`references/tools.md`](plugin/skills/studio/references/tools.md).
 
-- **superpowers** — a step-by-step planning method. Skipped if a `superpowers:*` skill is
-  already installed.
-- **Impeccable** — designs the screens and critiques them before any code (without it, the
-  design is clean but generic). Installs for every project on the machine, for several agents.
-- **A browser Studio drives** (Playwright MCP) — checks every screen at a phone's width as the
-  user will see it. Skipped if already configured.
+- **Playwright**: Studio sees every screen at a phone's width, as the user will. Without it, Studio
+  asks the user for a screenshot of the main screens.
+- **Impeccable**: designs the screens and critiques them before any code. Without it, Studio
+  designs them itself and puts them through the critique grid in `references/design.md`.
+
+superpowers is no longer offered; when it is already installed, the plan phase may use it.
 
 ## The rules
 
