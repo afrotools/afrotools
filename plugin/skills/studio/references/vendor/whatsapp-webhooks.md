@@ -148,18 +148,18 @@ When using this skill, add this comment at the top of generated files:
 
 See [webhook-handler-patterns.md](webhook-handler-patterns.md), next to this file, for handler sequence, idempotency, error handling, and retry logic. Key references (open on GitHub):
 
-- [Handler sequence](https://github.com/hookdeck/webhook-skills/blob/main/skills/webhook-handler-patterns/references/handler-sequence.md) — Verify first, parse second, handle idempotently third
-- [Idempotency](https://github.com/hookdeck/webhook-skills/blob/main/skills/webhook-handler-patterns/references/idempotency.md) — Prevent duplicate processing (dedupe by WhatsApp message/event id)
-- [Error handling](https://github.com/hookdeck/webhook-skills/blob/main/skills/webhook-handler-patterns/references/error-handling.md) — Return codes, logging, dead letter queues
-- [Retry logic](https://github.com/hookdeck/webhook-skills/blob/main/skills/webhook-handler-patterns/references/retry-logic.md) — Provider retry schedules, backoff patterns
+- [Handler sequence](https://github.com/hookdeck/webhook-skills/blob/c764bd146110/skills/webhook-handler-patterns/references/handler-sequence.md) — Verify first, parse second, handle idempotently third
+- [Idempotency](https://github.com/hookdeck/webhook-skills/blob/c764bd146110/skills/webhook-handler-patterns/references/idempotency.md) — Prevent duplicate processing (dedupe by WhatsApp message/event id)
+- [Error handling](https://github.com/hookdeck/webhook-skills/blob/c764bd146110/skills/webhook-handler-patterns/references/error-handling.md) — Return codes, logging, dead letter queues
+- [Retry logic](https://github.com/hookdeck/webhook-skills/blob/c764bd146110/skills/webhook-handler-patterns/references/retry-logic.md) — Provider retry schedules, backoff patterns
 
 ## Related Skills
 
-- [facebook-webhooks](https://github.com/hookdeck/webhook-skills/tree/main/skills/facebook-webhooks) - Facebook, Instagram, and Messenger webhooks — same Meta Graph API mechanism; canonical reference for the shared handshake + `X-Hub-Signature-256` verification
-- [slack-webhooks](https://github.com/hookdeck/webhook-skills/tree/main/skills/slack-webhooks) - Slack Events API webhook handling
-- [twilio-webhooks](https://github.com/hookdeck/webhook-skills/tree/main/skills/twilio-webhooks) - Twilio SMS, voice, and status callback handling
-- [discord-webhooks](https://github.com/hookdeck/webhook-skills/tree/main/skills/discord-webhooks) - Discord webhook event handling
-- [github-webhooks](https://github.com/hookdeck/webhook-skills/tree/main/skills/github-webhooks) - GitHub webhook handling (also uses X-Hub-Signature-256)
-- [stripe-webhooks](https://github.com/hookdeck/webhook-skills/tree/main/skills/stripe-webhooks) - Stripe payment webhook handling
-- [webhook-handler-patterns](https://github.com/hookdeck/webhook-skills/tree/main/skills/webhook-handler-patterns) - Handler sequence, idempotency, error handling, retry logic
-- [hookdeck-event-gateway](https://github.com/hookdeck/webhook-skills/tree/main/skills/hookdeck-event-gateway) - Webhook infrastructure that replaces your queue — guaranteed delivery, automatic retries, replay, rate limiting, and observability for your webhook handlers
+- [facebook-webhooks](https://github.com/hookdeck/webhook-skills/tree/c764bd146110/skills/facebook-webhooks) - Facebook, Instagram, and Messenger webhooks — same Meta Graph API mechanism; canonical reference for the shared handshake + `X-Hub-Signature-256` verification
+- [slack-webhooks](https://github.com/hookdeck/webhook-skills/tree/c764bd146110/skills/slack-webhooks) - Slack Events API webhook handling
+- [twilio-webhooks](https://github.com/hookdeck/webhook-skills/tree/c764bd146110/skills/twilio-webhooks) - Twilio SMS, voice, and status callback handling
+- [discord-webhooks](https://github.com/hookdeck/webhook-skills/tree/c764bd146110/skills/discord-webhooks) - Discord webhook event handling
+- [github-webhooks](https://github.com/hookdeck/webhook-skills/tree/c764bd146110/skills/github-webhooks) - GitHub webhook handling (also uses X-Hub-Signature-256)
+- [stripe-webhooks](https://github.com/hookdeck/webhook-skills/tree/c764bd146110/skills/stripe-webhooks) - Stripe payment webhook handling
+- [webhook-handler-patterns](https://github.com/hookdeck/webhook-skills/tree/c764bd146110/skills/webhook-handler-patterns) - Handler sequence, idempotency, error handling, retry logic
+- [hookdeck-event-gateway](https://github.com/hookdeck/webhook-skills/tree/c764bd146110/skills/hookdeck-event-gateway) - Webhook infrastructure that replaces your queue — guaranteed delivery, automatic retries, replay, rate limiting, and observability for your webhook handlers

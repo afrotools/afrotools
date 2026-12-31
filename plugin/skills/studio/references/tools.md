@@ -10,10 +10,11 @@ them; you never run these commands yourself, even after a yes.
 
 ## The offer: one message, once
 
-1. Skip a tool that is already there or already offered (`playwright_offered`, `impeccable_offered`). If
-   nothing is left, say nothing about tools and go on.
-2. **First, in the state file**, set `playwright_offered` and `impeccable_offered` to `true`, for a tool
-   already there too: the user may install and restart without answering you. Leave `impeccable_use` at
+1. Keep only the tools that are neither already there nor already offered (`playwright_offered`,
+   `impeccable_offered`).
+2. **Before any message, in the state file**, set `playwright_offered` and `impeccable_offered` to `true`
+   for each tool you are about to offer and each one already there: the user may install and restart
+   without answering you. If no tool is left to offer, say nothing about tools and go on. Leave `impeccable_use` at
    `unasked`; the design phase asks once if Impeccable is there by then.
 3. Then one message: each remaining tool by its real name, even with `level: explain`, with one sentence on
    what it brings; its commands, one per line, ready to copy; and that they can simply say "continue"

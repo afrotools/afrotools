@@ -21,5 +21,5 @@ the pinned commit.
 - `whatsapp-webhooks.md`: the Hookdeck tunnel command is removed, and the recommendation to install the
   `webhook-handler-patterns` skill points to the copy shipped here.
 - `webapp-testing.md` (Apache-2.0): Python Playwright and the `with_server.py` helper are replaced by
-  Node Playwright and the project's own dev server command; the bundled scripts and examples are not
+  Node Playwright and the project's own dev server command; `npx playwright` runs only an installed copy (`--no-install`); the bundled scripts and examples are not
   copied.

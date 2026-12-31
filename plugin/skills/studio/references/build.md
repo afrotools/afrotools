@@ -151,14 +151,15 @@ If `playwright_offered` is not `true`, read [tools.md](tools.md) and make its of
    screen at a phone's width (390 × 844), use it as the user would (create a client, an order, a payment
    link, stopping at the provider's page: never fill it in), look at it empty and after a failed action
    as well as filled, take a screenshot, compare it with
-   `docs/preview.html`, and fix what is wrong before showing it. Without them, check that
-   pages answer with `curl`, then ask the user, for the main screens only, to make the browser window as
+   `docs/preview.html`, and fix what is wrong before showing it. If the project
+   already uses Playwright, follow [vendor/webapp-testing.md](vendor/webapp-testing.md).
+   Without browser tools, check that pages answer with `curl` and keep building: once, when the main
+   screens work, and at step 10 at the latest, ask the user to make the browser window as
    narrow as a phone (or to use their phone, if the app is already open there) and to paste or drag a
    screenshot into this conversation, with two or three things to check in
    plain words: can you read everything, does anything stick out or get cut, is the main button easy to
    reach. Fix what the screenshot shows. If they would rather not, go on, and say which screens nobody has
-   looked at yet;
-   if the project already uses Playwright, follow [vendor/webapp-testing.md](vendor/webapp-testing.md).
+   looked at yet.
 9. **Review, offered once per feature**: when a feature is done, offer a code review in one sentence
    (what it catches, that it uses tokens). Count each refusal in `review_declined` in the state file;
    at 2, stop offering it until the ship phase, in this session and the next ones. The review itself: read [../../review/SKILL.md](../../review/SKILL.md) and follow it.

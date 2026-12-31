@@ -226,7 +226,8 @@ never forgotten: a `vercel.json` at the project root with `{ "regions": ["fra1"]
      program to their account, a command only the user can type
      ([build.md](build.md) step 5), because it holds a secret, never in the chat; and you never read
      ngrok's configuration file. You see whether it is done when `ngrok http` starts, or refuses to for
-     want of an authtoken.
+     want of an authtoken. If `ngrok` is not found although they installed it, have them close and reopen
+     Claude Code in this folder and type `/afrotools:studio`, before calling it a failed install.
    - **One tunnel per computer.** The free plan has one dev domain per account
      ([free plan limits](https://ngrok.com/docs/pricing-limits/free-plan-limits/)). Before starting,
      `GET http://127.0.0.1:4040/api/endpoints` ([agent API](https://ngrok.com/docs/agent/api/)): if

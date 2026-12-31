@@ -70,7 +70,8 @@ templated, dated. This phase is where that is prevented; fixing it after the bui
 ## The critique grid
 
 For a screen designed without Impeccable, here and in the build phase, with or without a browser. Answer each point from the page
-itself (its code, and a screenshot when you have one), with what you see, not "yes". Fix what fails and
+itself (its code, and a screenshot when you have one), with what you see, not "yes". Keep these notes to
+yourself: tell the user only what changed. Fix what fails and
 check those points again; two rounds are enough.
 
 1. **First look.** Someone who has never seen the app can say in three seconds what the screen is for and

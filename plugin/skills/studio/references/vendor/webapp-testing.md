@@ -1,9 +1,9 @@
-<!-- source: anthropics/skills@ca45fc496a34/skills/webapp-testing/SKILL.md | license: Apache-2.0 | modified: yes — frontmatter turned into a note (a reference, not a skill); Python Playwright and the with_server.py helper replaced by Node Playwright and the project's own dev server command (Studio needs Node only); bundled scripts and examples not copied -->
+<!-- source: anthropics/skills@ca45fc496a34/skills/webapp-testing/SKILL.md | license: Apache-2.0 | modified: yes — frontmatter turned into a note (a reference, not a skill); Python Playwright and the with_server.py helper replaced by Node Playwright and the project's own dev server command (Studio needs Node only); bundled scripts and examples not copied; `npx playwright` runs only an installed copy (`--no-install`) -->
 > Original skill `webapp-testing`: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.
 
 # Web Application Testing
 
-To test local web applications, write Playwright scripts for Node (`npx playwright`, or `@playwright/test` when the project already uses it).
+To test local web applications, write Playwright scripts for Node (`npx --no-install playwright`, or `@playwright/test` when the project already uses it).
 
 ## Decision Tree: Choosing Your Approach
 
