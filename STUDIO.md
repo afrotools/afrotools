@@ -98,6 +98,10 @@ standalone on any Afro.tools-based app, Studio or not:
 
 ## Changing Studio
 
+`references/stack.md` pins the exact versions of `create-next-app`, `shadcn` and `vercel`, so what runs
+is what was reviewed. At each plugin release, move them to the current versions after trying the
+commands: an old pin starts new apps on an old Next.js.
+
 See [CONTRIBUTING.md § Contributing to the plugin](./CONTRIBUTING.md#contributing-to-the-plugin)
 for how skills are laid out, the sourcing rule for `references/vendor/`, and how to verify a
 change before opening a PR.
