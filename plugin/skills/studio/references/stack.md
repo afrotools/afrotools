@@ -90,13 +90,15 @@ never forgotten: a `vercel.json` at the project root with `{ "regions": ["fra1"]
    who asks for it may use a local Postgres instead; production stays on Neon.
 2. **The project.** The folder already holds `.afrotools/`, `docs/` and `.env`, and create-next-app
    refuses a folder with files it does not know. So scaffold next to it, then move everything in:
-   `npx create-next-app@latest ../<name>-scaffold --yes --ts --app --src-dir` (the `--yes` flag answers
+   `npx create-next-app@16.5.3 ../<name>-scaffold --yes --ts --app --src-dir` (the `--yes` flag answers
    the prompts with the defaults, so the command never waits;
    [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app)), move its contents,
    dotfiles included, into the project root (merge its `.gitignore` with an existing one), delete the
    scaffold folder. The app's `package.json` is at the project root, next to `.afrotools/`, and the code
    lives under `src/`. Tailwind CSS is set up by those defaults.
-   - **shadcn/ui first, then the direction on top of it.** `npx shadcn@latest init -d` (its `--defaults`
+   Always run `create-next-app`, `shadcn` and `vercel` at the exact versions written in this file, unless
+   the user asks for another.
+   - **shadcn/ui first, then the direction on top of it.** `npx shadcn@4.24.1 init -d` (its `--defaults`
      flag; [shadcn CLI](https://ui.shadcn.com/docs/cli)): it installs its dependencies, the `cn` helper and
      writes its own CSS variables (`--background`, `--primary`, `--destructive`, `--muted`, `--card`…) into
      `globals.css`, mapped to Tailwind through `@theme inline`. Then put the direction's values
@@ -105,7 +107,7 @@ never forgotten: a `vercel.json` at the project root with `{ "regions": ["fra1"]
      ([Tailwind theme](https://tailwindcss.com/docs/theme): a `--color-*` variable gives `bg-*`, `text-*`
      and the other utilities). One palette: the components and the screens read the same variables,
      screens never use a raw colour or size, and a change of direction is one file.
-   - Components come one at a time, `npx shadcn@latest add <component>`, only when a screen needs one,
+   - Components come one at a time, `npx shadcn@4.24.1 add <component>`, only when a screen needs one,
      for what the agent gets wrong on its own: `button`, `input`, `label`, `select`, `dialog`, `sheet`,
      `dropdown-menu`, `sonner` (toasts). Not `form`: it wraps a form library, and forms here are native.
      A form's submit button always gets `type="submit"` explicitly, whichever base shadcn installed: its Button built on Base UI
@@ -206,28 +208,28 @@ never forgotten: a `vercel.json` at the project root with `{ "regions": ["fra1"]
    documentation) or whose capability sends the customer a link back to the app (a payment link, a link
    in a WhatsApp template, a link in an SMS message), put the dev server behind a tunnel with
    [ngrok](https://ngrok.com/docs/getting-started/), the same way for every such provider (payment,
-   WhatsApp…; the Hookdeck tunnel named in [vendor/whatsapp-webhooks.md](vendor/whatsapp-webhooks.md) is
-   not used, this one is) — before your own test of [build.md](build.md) step 6. Read the full
+   WhatsApp…) — before your own test of [build.md](build.md) step 6. Read the full
    `input_schema` before concluding a capability sends nothing back to the customer: the link can sit
    several levels down (Infobip's `send_whatsapp_template`, `capability_type: "synchronous"`, buries a
    `URL`-type template button under `content.templateData.buttons`). At
    `level: explain`, say it is a temporary public address for their computer, so the service can tell the
    app that a payment went through, or so the link it sends can be tried, while you test.
    - **Account and install.** If `ngrok` is not on the computer, offer it in one message, never the
-     same message as the companions offer: what it is for (the temporary public address above), that it
+     same message as the offer of [tools.md](tools.md): what it is for (the temporary public address above), that it
      has a free plan ([free plan limits](https://ngrok.com/docs/pricing-limits/free-plan-limits/), read
-     now), that it takes an account and one command to type once in their terminal, and what a no means
+     now), that it takes an account, an install and one command to type once in their terminal, and what a no means
      for this provider (the last bullet: the confirmation seen through the button only, or, with a
      provider that refuses `http` return addresses, nothing tried before production); they decide, and
      the answer goes into `.afrotools/studio.md` as `tunnel: yes | no`; with `no`, do not offer again.
-     With a yes, the user creates the free ngrok account themselves, and you install the agent yourself
-     when `brew` is on the computer (`brew install ngrok`); otherwise send them to the download page the
-     getting-started page links for Linux and Windows. Then they run, in their own terminal
+     With a yes, the user creates the free ngrok account and installs the agent
+     themselves, from the download page the getting-started page links (a developer with `brew` can use
+     `brew install ngrok`). Then they run, in their own terminal
      application, the one `ngrok config add-authtoken …` command their dashboard shows: it ties the
-     program to their account, the only command a non-developer types during the build
+     program to their account, a command only the user can type
      ([build.md](build.md) step 5), because it holds a secret, never in the chat; and you never read
      ngrok's configuration file. You see whether it is done when `ngrok http` starts, or refuses to for
-     want of an authtoken.
+     want of an authtoken. If `ngrok` is not found although they installed it, have them close and reopen
+     Claude Code in this folder and type `/afrotools:studio`, before calling it a failed install.
    - **One tunnel per computer.** The free plan has one dev domain per account
      ([free plan limits](https://ngrok.com/docs/pricing-limits/free-plan-limits/)). Before starting,
      `GET http://127.0.0.1:4040/api/endpoints` ([agent API](https://ngrok.com/docs/agent/api/)): if
@@ -304,22 +306,22 @@ The user does every step that touches an account; you give the steps, with the p
 re-read now. Two ways to get the code to Vercel:
 
 - **`level: explain`: the Vercel CLI, from the computer.** No other account. The user logs in once, in
-  their own terminal application: `npx vercel login`, finished in the browser
-  ([vercel login](https://vercel.com/docs/cli/login)); you check with `npx vercel whoami` (it prints a
-  username, nothing secret). Then you create the project without deploying: `npx vercel link --yes`
+  their own terminal application: `npx vercel@69.12.0 login`, finished in the browser
+  ([vercel login](https://vercel.com/docs/cli/login)); you check with `npx vercel@69.12.0 whoami` (it prints a
+  username, nothing secret). Then you create the project without deploying: `npx vercel@69.12.0 link --yes`
   ("skip questions you are asked when setting up a new Vercel Project";
-  [vercel link](https://vercel.com/docs/cli/link)). Before any `npx vercel`, preview included, write a
+  [vercel link](https://vercel.com/docs/cli/link)). Before any `npx vercel@69.12.0`, preview included, write a
   `.vercelignore` at the project root with two lines, `.env` and `.env.*`: the CLI uploads the folder's
   files, and its [default ignore list](https://vercel.com/docs/builds/build-features#ignored-files-and-folders)
   skips `.env.local` and `.env.*.local`, not `.env` (on the first end-to-end test, the computer's `.env`
-  went up with the first `vercel --prod` although `.gitignore` ignored it; the app refused to start in
+  went up with the first production deploy although `.gitignore` ignored it; the app refused to start in
   production with the sandbox variables, and the file is visible in that deployment's sources to the
-  Vercel team). `npx vercel deploy --dry`, from the linked project, lists the files a deploy would include
+  Vercel team). `npx vercel@69.12.0 deploy --dry`, from the linked project, lists the files a deploy would include
   without creating one ([dry-run deployments](https://vercel.com/changelog/dry-run-deployments-with-vercel-cli),
-  CLI 54.17.2 or later): run it once and check no `.env` is in the list. Deploying is `npx vercel --prod`
+  CLI 54.17.2 or later): run it once and check no `.env` is in the list. Deploying is `npx vercel@69.12.0 --prod`
   ([vercel deploy](https://vercel.com/docs/cli/deploy)), run only at step 7 and only on their go; every
   later change goes live the same way, through Studio. A change they want to try before production is
-  `npx vercel` without `--prod`: a preview address.
+  `npx vercel@69.12.0` without `--prod`: a preview address.
 - **`level: quiet`: GitHub.** The developer creates a repository and pushes (their own credentials); on
   Vercel, **New Project** imports it, and from then on Vercel deploys "on every branch push and merges
   onto the production branch" ([Git on Vercel](https://vercel.com/docs/git)), with a preview address per
@@ -333,7 +335,7 @@ Then, in order:
 1. **The database joins the project**: the Vercel project exists now (linked or imported). In its
    **Storage** tab the user connects the Neon database created in the build phase (the tab takes a project
    linked by `vercel link --yes` and never deployed; if it asks for a deployment first, deploy once with
-   `npx vercel`, without `--prod`). Its **Connect Project** screen asks three things, say them before the
+   `npx vercel@69.12.0`, without `--prod`). Its **Connect Project** screen asks three things, say them before the
    user opens it ([Neon's page](https://neon.com/docs/guides/vercel-managed-integration)):
    - the environments: all three, Development, Preview and Production;
    - **Create database branch for deployment**: tick **Preview**, never Production, on both paths. Every
@@ -351,10 +353,10 @@ Then, in order:
 3. **The production variables** ([vercel env](https://vercel.com/docs/cli/env); in Production the type is
    Secret by default). A new secret for production, never the computer's, piped so it is neither shown nor
    kept in the shell history:
-   `node -e "process.stdout.write(require('crypto').randomBytes(32).toString('base64'))" | npx vercel env add BETTER_AUTH_SECRET production`.
+   `node -e "process.stdout.write(require('crypto').randomBytes(32).toString('base64'))" | npx vercel@69.12.0 env add BETTER_AUTH_SECRET production`.
    The values that are not secret, with `--value`: `BETTER_AUTH_URL` and `APP_URL` (both the app's
    address, `https://…`; `APP_URL` replaces the computer's tunnel address of "On the computer" step 7)
-   and `OWNER_EMAIL`, each `npx vercel env add <NAME> production --value "<value>" --no-sensitive --yes`.
+   and `OWNER_EMAIL`, each `npx vercel@69.12.0 env add <NAME> production --value "<value>" --no-sensitive --yes`.
    The providers' production keys the user enters themselves, in **Settings → Environment Variables**,
    environment **Production** only ([environment variables](https://vercel.com/docs/environment-variables));
    sandbox keys go to **Preview** and **Development**, never to Production. Changes apply to the next
@@ -373,7 +375,7 @@ Then, in order:
    tile) puts a previous version of the app back, on Hobby only the one before, on Pro any deployment that
    was in production. Say both in their words: "if a change breaks the app, we put the previous version
    back in one click; if data is damaged, Neon brings it back to a moment within the last <window>".
-7. Then [ship.md](ship.md) step 4: the user's explicit go, the deploy (`npx vercel --prod`, or the push),
+7. Then [ship.md](ship.md) step 4: the user's explicit go, the deploy (`npx vercel@69.12.0 --prod`, or the push),
    the owner's account created by the owner at `/setup` before anything else, and the manual tests in
    production.
 

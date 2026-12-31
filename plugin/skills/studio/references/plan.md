@@ -42,3 +42,5 @@ Goal: a short plan the user agrees with, and the stack and the hosting chosen.
    few questions, no extra documents.
 5. **Record** the stack, the hosting, the database and the plan's path in `.afrotools/studio.md`, set `phase: design`,
    and say in one sentence what the next phase does.
+6. **The two optional tools**: read [tools.md](tools.md) and make its offer in that same message. This is
+   the right moment: the next phase uses them, and a new conversation is a good idea now anyway.

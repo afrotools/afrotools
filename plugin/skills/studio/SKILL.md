@@ -48,7 +48,6 @@ this skill starts, so you never ask again what was already answered:
 ```
 level: explain | quiet
 phase: start | plan | design | build | ship | done
-superpowers_offered: true | false
 impeccable_offered: true | false
 impeccable_use: unasked | yes | no
 polish_offered: true | false
@@ -85,30 +84,8 @@ registry if one stands in). Remove the line once it is added or the user no long
      may give a whole brief at once: take it as the answers, do not cut it into questions; propose the
      stack, the hosting and the database in one line each and let them change them; one design
      direction is enough if they ask for one. The rules and the checks do not change.
-2. **Companions, one message, once.** Three tools make Studio better; it works without them, say so.
-   Offer in one message those that are missing and not yet offered (`*_offered` not `true`), each in one
-   sentence on what it brings and what it costs, then one question: which of these do they want? Say each
-   by its real name below, even with `level: explain` — the Level rule's "no tool name" is about jargon
-   inside the app's own workings, not about the name of something the user is saying yes or no to.
-   - **superpowers**, a method to plan and build step by step: present if no skill named `superpowers:*`
-     is listed (skip it, already there, if one is). With a yes, run
-     `claude plugin install superpowers@claude-plugins-official` yourself.
-   - **Impeccable**, a design specialist that designs the screens and critiques them (without it the
-     design will be clean but generic): present if no skill named `impeccable` is listed (skip it,
-     already there, if one is). It installs for every project on this computer, for several agents (it
-     adds a `.codex` and a `.gemini` folder at the project root alongside `.claude` even when only Claude
-     Code is used; say so, and that they are safe to delete), and uses more tokens during the design
-     phase. With a yes, run `npx impeccable install` yourself.
-   - **A browser you drive**, to see every screen as the user will, at a phone's width: present if no
-     tool named `mcp__playwright__*` or `mcp__plugin_playwright_playwright__*` is listed (skip it,
-     already there, if one is). Free, it uses the Chrome already installed. With a yes, run
-     `claude plugin install playwright@claude-plugins-official` yourself (the plugin declares its own
-     browser server).
-
-   Set `superpowers_offered`, `impeccable_offered` and `playwright_offered` to `true`, and `impeccable_use`
-   to `yes` or `no` from the answer (leave it `unasked` when Impeccable was already there), in the state
-   file first. Then, if anything was installed, one restart only: close and reopen the agent in this folder and type `/afrotools:studio` again; the state file
-   keeps where they are. The design and build phases check that the tools are there and never ask again.
+2. **No tool to install now.** Studio works on its own. Two optional tools are mentioned once, when they
+   start to matter: at the end of the plan phase, as [references/tools.md](references/tools.md) says.
 
 ## Phases
 
@@ -131,6 +108,10 @@ before it goes live.
 
 ## Always
 
+- Never install a tool, a plugin or a program on the user's computer yourself, even after a yes: say
+  what it brings, give the command or the link, and the user installs it if they want to. This does not
+  concern the app itself: its own packages, and the command-line tools [references/stack.md](references/stack.md)
+  uses to create and deploy it, which you run.
 - Follow the rules in [references/rules.md](references/rules.md) in everything you build.
 - Never ask the user to paste an API key in the chat: they put keys in `.env` themselves.
 - A need the registry does not cover, in any phase (build included), is handled as

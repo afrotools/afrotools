@@ -18,6 +18,8 @@ the pinned commit.
 
 - `code-review-and-quality.md`: the "every change gets reviewed — no exceptions" rule is a strong
   recommendation the user can decline.
+- `whatsapp-webhooks.md`: the Hookdeck tunnel command is removed, and the recommendation to install the
+  `webhook-handler-patterns` skill points to the copy shipped here.
 - `webapp-testing.md` (Apache-2.0): Python Playwright and the `with_server.py` helper are replaced by
-  Node Playwright and the project's own dev server command; the bundled scripts and examples are not
+  Node Playwright and the project's own dev server command; `npx playwright` runs only an installed copy (`--no-install`); the bundled scripts and examples are not
   copied.
